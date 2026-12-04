@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Telegram Wallet (Доступ) — покупка через официального продавца в Telegram." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;500;600;700&display=swap&subset=cyrillic" rel="stylesheet" />
+  <title>Telegram Wallet (Доступ) — официальный продавец</title>
+  <style>
+    :root {
+      --bg: #010503;
+      --panel: #060f0a;
+      --panel2: #0a1a11;
+      --lime: #c6f75a;
+      --mint: #7dffa8;
+      --ink: #06210f;
+      --muted: rgba(255,255,255,.55);
+      --line: rgba(255,255,255,.07);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Unbounded", system-ui, sans-serif;
+      background: var(--bg);
+      color: #e9f5ec;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
+    ::selection { background: var(--lime); color: var(--ink); }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; color: inherit; cursor: pointer; border: 0; background: none; }
+    svg.i { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    svg.sm { width: 16px; height: 16px; }
+    svg.fill { fill: currentColor; stroke: none; }
+    .wrap { max-width: 1152px; margin: 0 auto; padding: 0 20px; }
+    .grad-text { background: linear-gradient(90deg, #e4fa5c, #7dffa8); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    /* КНОПКИ */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      border-radius: 999px; font-size: 13px; padding: 16px 26px; white-space: nowrap;
+      transition: transform .2s, box-shadow .2s, filter .2s, background .2s;
+    }
+    .btn-lime {
+      background: linear-gradient(100deg, #e4fa5c 0%, #b4f77c 100%);
+      color: var(--ink); font-weight: 600;
+      box-shadow: 0 10px 30px -8px rgba(190,250,100,.5);
+    }
+    .btn-lime:hover { transform: translateY(-2px); filter: brightness(1.05); box-shadow: 0 16px 40px -8px rgba(190,250,100,.7); }
+    .btn-lime:active { transform: scale(.98); }
+    .btn-dark { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); }
+    .btn-dark:hover { background: rgba(255,255,255,.12); transform: translateY(-2px); }
+    .btn-sm { padding: 12px 20px; font-size: 12px; }
+    .btn-block { width: 100%; }
+    /* ШАПКА */
+    header {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      background: rgba(1,5,3,.75); border-bottom: 1px solid var(--line);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 0; }
+    .logo { display: flex; align-items: center; gap: 12px; font-size: 14px; font-weight: 600; }
+    .logo-dot { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 14px; }
+    .menu { display: flex; gap: 32px; font-size: 13px; color: rgba(255,255,255,.6); }
+    .menu a:hover { color: var(--lime); }
+    .nav-right { display: flex; gap: 8px; }
+    /* HERO */
+    .hero { position: relative; background:
+      radial-gradient(45% 40% at 75% 0%, rgba(30,120,70,.32), transparent 70%),
+      radial-gradient(35% 30% at 0% 25%, rgba(20,80,45,.25), transparent 70%); }
+    .hero::before {
+      content: ""; position: absolute; inset: 0;
+      background-image: linear-gradient(rgba(198,247,90,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(198,247,90,.04) 1px, transparent 1px);
+      background-size: 56px 56px;
+      -webkit-mask-image: radial-gradient(70% 60% at 50% 30%, #000 30%, transparent 80%);
+      mask-image: radial-gradient(70% 60% at 50% 30%, #000 30%, transparent 80%);
+    }
+    .hero-grid { position: relative; display: grid; grid-template-columns: 1.15fr 1fr; gap: 56px; align-items: center; padding: 96px 20px 80px; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px; padding: 6px 16px 6px 8px;
+      border-radius: 999px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1);
+      font-size: 11px; color: rgba(255,255,255,.8);
+    }
+    .badge .ok { width: 20px; height: 20px; border-radius: 50%; background: var(--lime); color: var(--ink); display: grid; place-items: center; animation: pulseRing 1.8s ease-out infinite; }
+    .badge .ok svg { width: 12px; height: 12px; stroke-width: 3.5; }
+    h1 { margin-top: 28px; font-size: 54px; font-weight: 600; line-height: 1.12; letter-spacing: -.02em; }
+    h1 small { display: block; margin-top: 10px; font-size: 24px; font-weight: 300; color: rgba(255,255,255,.7); letter-spacing: 0; }
+    .lead { margin-top: 24px; max-width: 440px; font-size: 13px; line-height: 1.9; color: var(--muted); font-weight: 300; }
+    .btn-row { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 12px; }
+    .online { margin-top: 32px; display: flex; align-items: center; gap: 12px; font-size: 11px; color: rgba(255,255,255,.5); }
+    .ping { position: relative; width: 10px; height: 10px; }
+    .ping::before, .ping::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--lime); }
+    .ping::before { opacity: .7; animation: ping 1.6s cubic-bezier(0,0,.2,1) infinite; }
+    .card-wrap { position: relative; display: flex; justify-content: center; perspective: 900px; }
+    .card-wrap::before { content: ""; position: absolute; inset: 0; margin: auto; width: 288px; height: 288px; border-radius: 50%; background: rgba(198,247,90,.15); filter: blur(90px); }
+    .tilt { width: 100%; max-width: 330px; transition: transform .2s ease-out; }
+    .wallet {
+      position: relative; border-radius: 40px; padding: 28px;
+      background: linear-gradient(135deg, #10301f, #07160e 55%, #020805);
+      border: 1px solid rgba(255,255,255,.1); box-shadow: 0 30px 60px -20px #000;
+      animation: floaty 6s ease-in-out infinite;
+    }
+    .wallet-top { display: flex; align-items: center; justify-content: space-between; }
+    .wallet-ico { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; }
+    .wallet-ico svg { width: 24px; height: 24px; }
+    .chip { border-radius: 999px; background: rgba(255,255,255,.1); padding: 6px 12px; font-size: 10px; color: rgba(255,255,255,.7); }
+    .wallet .lbl { margin-top: 48px; font-size: 11px; color: rgba(255,255,255,.45); }
+    .wallet .name { margin-top: 4px; font-size: 20px; font-weight: 600; line-height: 1.3; }
+    .wallet-bot { margin-top: 32px; display: flex; align-items: center; justify-content: space-between; font-size: 11px; color: rgba(255,255,255,.45); }
+    .wallet-bot span.c { width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,.1); display: grid; place-items: center; color: var(--lime); }
+    /* БЕГУЩАЯ СТРОКА */
+    .ticker { background: #000; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); overflow: hidden; padding: 16px 0; margin-bottom: 80px; }
+    .ticker-track { display: flex; width: max-content; gap: 40px; white-space: nowrap; animation: marquee 28s linear infinite; }
+    .ticker-track span { display: flex; align-items: center; gap: 40px; font-size: 12px; color: rgba(255,255,255,.5); }
+    .ticker-track span::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--lime); }
+    section { position: relative; }
+    .block { padding-bottom: 96px; }
+    h2 { font-size: 30px; font-weight: 600; line-height: 1.2; }
+    .sub { margin-top: 12px; font-size: 13px; color: rgba(255,255,255,.5); font-weight: 300; }
+    /* КАРТОЧКИ */
+    .grid { display: grid; gap: 16px; }
+    .g4 { grid-template-columns: repeat(4, 1fr); }
+    .g3 { grid-template-columns: repeat(3, 1fr); margin-top: 40px; }
+    .card {
+      background: var(--panel); border: 1px solid rgba(255,255,255,.05); border-radius: 32px; padding: 28px 24px;
+      transition: transform .3s, border-color .3s, background .3s; display: block; height: 100%;
+    }
+    .card:hover { transform: translateY(-6px); border-color: rgba(198,247,90,.35); background: var(--panel2); }
+    .card .ico { width: 44px; height: 44px; border-radius: 50%; background: rgba(198,247,90,.1); color: var(--lime); display: grid; place-items: center; }
+    .card h3 { margin-top: 20px; font-size: 13px; font-weight: 500; line-height: 1.4; }
+    .card p { margin-top: 8px; font-size: 12px; line-height: 1.8; color: rgba(255,255,255,.5); font-weight: 300; }
+    .card .num { font-size: 36px; font-weight: 600; background: linear-gradient(#c6f75a, transparent); -webkit-background-clip: text; background-clip: text; color: transparent; display: block; }
+    .step h3 { font-size: 14px; }
+    .contact { padding: 28px; }
+    .contact .ico { width: 48px; height: 48px; background: var(--lime); color: var(--ink); }
+    .contact .go { margin-top: 24px; display: inline-flex; align-items: center; gap: 8px; border-radius: 999px; background: rgba(255,255,255,.07); padding: 12px 20px; font-size: 12px; transition: background .2s, color .2s; }
+    .contact:hover .go { background: var(--lime); color: var(--ink); }
+    /* ТОВАР */
+    .product {
+      border-radius: 40px; border: 1px solid rgba(255,255,255,.1); padding: 48px;
+      background: linear-gradient(135deg, #0d2a1b, #040d08 50%, #000);
+      display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center;
+    }
+    .product .tag { font-size: 11px; color: var(--lime); }
+    .product h2 { margin-top: 12px; font-size: 30px; }
+    .product p.d { margin-top: 20px; font-size: 13px; line-height: 1.9; color: var(--muted); font-weight: 300; }
+    .list { margin-top: 24px; list-style: none; display: grid; gap: 12px; font-size: 12px; color: rgba(255,255,255,.75); }
+    .list li { display: flex; align-items: center; gap: 12px; }
+    .list .ok { width: 24px; height: 24px; flex: none; border-radius: 50%; background: var(--lime); color: var(--ink); display: grid; place-items: center; }
+    .list .ok svg { width: 13px; height: 13px; stroke-width: 3.5; }
+    .buy-box { border-radius: 32px; background: rgba(0,0,0,.6); border: 1px solid rgba(255,255,255,.1); padding: 28px; text-align: center; }
+    .buy-box .s { font-size: 11px; color: rgba(255,255,255,.45); }
+    .buy-box .t { margin-top: 8px; font-size: 18px; font-weight: 600; }
+    .buy-box .btn { margin-top: 12px; }
+    .buy-box .btn-lime { margin-top: 28px; padding: 20px 24px; }
+    .buy-box .note { margin-top: 16px; font-size: 11px; color: rgba(255,255,255,.4); font-weight: 300; }
+    /* КАНАЛ */
+    .channel {
+      position: relative; overflow: hidden; border-radius: 40px; padding: 48px;
+      background: linear-gradient(100deg, #e4fa5c, #b4f77c); color: var(--ink);
+      display: flex; align-items: center; justify-content: space-between; gap: 32px;
+    }
+    .channel::before { content: ""; position: absolute; right: -64px; top: -64px; width: 256px; height: 256px; border-radius: 50%; background: rgba(0,0,0,.08); }
+    .channel > * { position: relative; }
+    .channel .tag { font-size: 11px; opacity: .7; }
+    .channel h2 { margin-top: 12px; }
+    .channel p { margin-top: 16px; font-size: 12px; line-height: 1.9; opacity: .75; max-width: 480px; }
+    .channel .btn { background: #010503; color: #fff; font-weight: 500; padding: 20px 32px; }
+    .channel .btn:hover { transform: scale(1.05); }
+    /* FAQ */
+    .faq { max-width: 768px; margin: 0 auto; padding: 0 20px 96px; }
+    .faq h2 { text-align: center; }
+    .faq-list { margin-top: 40px; display: grid; gap: 12px; }
+    .q { border-radius: 28px; background: var(--panel); border: 1px solid rgba(255,255,255,.05); overflow: hidden; transition: border-color .3s; }
+    .q.open { border-color: rgba(198,247,90,.3); }
+    .q button { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; text-align: left; padding: 20px 24px; font-size: 13px; font-weight: 500; }
+    .q .plus { width: 32px; height: 32px; flex: none; border-radius: 50%; background: rgba(255,255,255,.1); display: grid; place-items: center; color: var(--lime); font-size: 18px; transition: transform .3s; }
+    .q.open .plus { transform: rotate(45deg); }
+    .q .a { max-height: 0; overflow: hidden; transition: max-height .35s ease; }
+    .q .a p { padding: 0 24px 24px; font-size: 12px; line-height: 1.9; color: var(--muted); font-weight: 300; }
+    /* ПОДВАЛ */
+    footer { background: #000; border-top: 1px solid var(--line); }
+    .foot { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 40px 20px; font-size: 11px; color: rgba(255,255,255,.4); }
+    .foot .btn { color: rgba(255,255,255,.8); }
+    /* ПЛАВАЮЩИЕ */
+    .float { position: fixed; right: 16px; bottom: 16px; z-index: 60; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
+    #toTop { width: 48px; height: 48px; padding: 0; opacity: 0; pointer-events: none; transition: opacity .3s, transform .2s, background .2s; backdrop-filter: blur(8px); }
+    #toTop.show { opacity: 1; pointer-events: auto; }
+    .float .btn-lime { padding: 14px 20px 14px 16px; font-size: 12px; animation: pulseRing 1.8s ease-out infinite; }
+    #glow { position: fixed; z-index: 0; width: 420px; height: 420px; border-radius: 50%; opacity: .12; filter: blur(48px); pointer-events: none; background: radial-gradient(circle, #c6f75a, transparent 70%); transition: left .25s ease-out, top .25s ease-out; left: -999px; top: -999px; }
+    main, header, footer { position: relative; z-index: 1; }
+    /* ПОЯВЛЕНИЕ */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s ease, transform .8s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+    @keyframes floaty { 0%,100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-14px) rotate(-1deg); } }
+    @keyframes marquee { to { transform: translateX(-50%); } }
+    @keyframes ping { 75%,100% { transform: scale(2.4); opacity: 0; } }
+    @keyframes pulseRing { 0% { box-shadow: 0 0 0 0 rgba(198,247,90,.6); } 100% { box-shadow: 0 0 0 14px rgba(198,247,90,0); } }
+    /* АДАПТИВ */
+    @media (max-width: 900px) {
+      .menu { display: none; }
+      .hero-grid { grid-template-columns: 1fr; padding-top: 56px; gap: 48px; }
+      .g4 { grid-template-columns: repeat(2, 1fr); }
+      .g3 { grid-template-columns: 1fr; }
+      .product { grid-template-columns: 1fr; padding: 28px; }
+      .channel { flex-direction: column; align-items: flex-start; padding: 32px; }
+      h1 { font-size: 44px; }
+    }
+    @media (max-width: 560px) {
+      h1 { font-size: 32px; }
+      h1 small { font-size: 18px; }
+      h2, .product h2 { font-size: 24px; }
+      .g4 { grid-template-columns: 1fr; }
+      .hide-s { display: none; }
+      .foot { flex-direction: column; }
+      .btn-row .btn { width: 100%; }
+      .channel .btn { width: 100%; }
+    }
+    @media (hover: none) { #glow { display: none; } }
+  </style>
+</head>
+<body>
+  <!-- иконки -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="tg" viewBox="0 0 24 24"><path d="M21.9 4.3c.3-1.2-.9-2.2-2-1.7L2.8 9.9c-1.2.5-1.1 2.2.1 2.6l4.3 1.4 1.7 5.3c.3.9 1.4 1.2 2.1.5l2.4-2.3 4.5 3.3c.8.6 1.9.2 2.1-.8l1.9-15.6zM9.2 13.2l8.6-5.4c.2-.1.4.2.2.3l-7 6.4-.3 3-1.5-4.3z"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3zM9 12l2 2 4-4"/></symbol>
+    <symbol id="bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></symbol>
+    <symbol id="chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 01-11.5 7.2L4 21l1.8-5.3A8 8 0 1121 12z"/></symbol>
+    <symbol id="lock" viewBox="0 0 24 24"><path d="M6 11V8a6 6 0 1112 0v3M5 11h14v10H5z"/></symbol>
+    <symbol id="news" viewBox="0 0 24 24"><path d="M4 4h16v12H8l-4 4V4z"/></symbol>
+    <symbol id="cart" viewBox="0 0 24 24"><path d="M6 6h15l-1.5 9h-12L6 6zm0 0L5 3H2M9 20a1 1 0 100-2 1 1 0 000 2zm9 0a1 1 0 100-2 1 1 0 000 2z"/></symbol>
+    <symbol id="up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+    <symbol id="card" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16 14.5h2"/></symbol>
+  </svg>
+  <div id="glow"></div>
+  <!-- ШАПКА -->
+  <header>
+    <div class="wrap nav">
+      <a href="#top" class="logo">
+        <span class="logo-dot btn-lime">W</span>
+        <span class="hide-s">Activat1on</span>
+      </a>
+      <nav class="menu">
+        <a href="#product">Товар</a>
+        <a href="#how">Как купить</a>
+        <a href="#channel">Канал</a>
+        <a href="#contacts">Связь</a>
+        <a href="#faq">Вопросы</a>
+      </nav>
+      <div class="nav-right">
+        <a class="btn btn-dark btn-sm hide-s" href="https://t.me/Activat1on_Wallet" target="_blank" rel="noreferrer">
+          <svg class="i sm fill"><use href="#tg"/></svg> Канал
+        </a>
+        <a class="btn btn-lime btn-sm" href="https://t.me/Activat1on_Wallet" target="_blank" rel="noreferrer">Купить</a>
+      </div>
+    </div>
+  </header>
+  <main>
+    <!-- HERO -->
+    <section id="top" class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="badge">
+            <span class="ok"><svg class="i"><use href="#check"/></svg></span>
+            Официальный продавец на сайтах
+          </div>
+          <h1>
+            Telegram Wallet<br />
+            <span class="grad-text">(Доступ)</span>
+            <small>быстро и без лишних шагов</small>
+          </h1>
+          <p class="lead">Покупка проходит через Telegram — напрямую у меня. Жмёшь кнопку, пишешь в чат и получаешь доступ.</p>
+          <div class="btn-row">
+            <a class="btn btn-lime" href="https://t.me/Activat1on_Wallet" target="_blank" rel="noreferrer">
+              Купить Telegram Wallet (Доступ) <svg class="i sm"><use href="#arrow"/></svg>
+            </a>
+            <a class="btn btn-dark" href="https://t.me/Activat1on_Wallet" target="_blank" rel="noreferrer">
+              <svg class="i fill"><use href="#tg"/></svg> Наш канал
+            </a>
+          </div>
+          <div class="online"><span class="ping"></span> Продавец на связи в Telegram</div>
+        </div>
+        <div class="card-wrap">
+          <div class="tilt" id="tilt">
+            <div class="wallet">
+              <div class="wallet-top">
+                <span class="wallet-ico btn-lime"><svg class="i"><use href="#card"/></svg></span>
+                <span class="chip">Доступ</span>
+              </div>
+              <p class="lbl">Продукт</p>
+              <p class="name">Telegram<br />Wallet</p>
+              <div class="wallet-bot">
+                <span>@Activat1on_Wallet</span>
+                <span class="c"><svg class="i sm fill"><use href="#tg"/></svg></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- БЕГУЩАЯ СТРОКА -->
+    <div class="ticker">
+      <div class="ticker-track" id="track"></div>
+    </div>
+    <!-- ПРЕИМУЩЕСТВА -->
+    <section class="block">
+      <div class="wrap grid g4">
+        <div class="reveal"><div class="card"><span class="ico"><svg class="i"><use href="#shield"/></svg></span><h3>Официальный продавец</h3><p>Работаю напрямую, без посредников и перекупов.</p></div></div>
+        <div class="reveal" style="transition-delay:90ms"><div class="card"><span class="ico"><svg class="i"><use href="#bolt"/></svg></span><h3>Быстрая выдача</h3><p>После оплаты доступ приходит в личные сообщения.</p></div></div>
+        <div class="reveal" style="transition-delay:180ms"><div class="card"><span class="ico"><svg class="i"><use href="#chat"/></svg></span><h3>Поддержка в Telegram</h3><p>Отвечаю на вопросы до и после покупки.</p></div></div>
+        <div class="reveal" style="transition-delay:270ms"><div class="card"><span class="ico"><svg class="i"><use href="#lock"/></svg></span><h3>Безопасно</h3><p>Все детали сделки обсуждаются лично в ТГ.</p></div></div>
+      </div>
+    </section>
+    <!-- ТОВАР -->
+    <section id="product" class="block">
+      <div class="wrap reveal">
+        <div class="product">
+          <div>
+            <p class="tag">Товар</p>
+            <h2>Telegram Wallet (Доступ)</h2>
+            <p class="d">Полноценный доступ, который выдаётся лично продавцом. Стоимость и способы оплаты уточняй в Telegram — отвечу в личке.</p>
+            <ul class="list">
+              <li><span class="ok"><svg class="i"><use href="#check"/></svg></span>Выдача после оплаты</li>
+              <li><span class="ok"><svg class="i"><use href="#check"/></svg></span>Покупка только через Telegram</li>
+              <li><span class="ok"><svg class="i"><use href="#check"/></svg></span>Поддержка по любым вопросам</li>
+            </ul>
+          </div>
+          <div class="buy-box">
+            <p class="s">Заказ оформляется в</p>
+            <p class="t">Telegram</p>
+            <a class="btn btn-lime btn-block" href="https://t.me/Activat1on_Wallet" target="_blank" rel="noreferrer">
+              Купить Telegram Wallet (Доступ) <svg class="i sm"><use href="#arrow"/></svg>
+            </a>
+            <button class="btn btn-dark btn-block" id="copyBtn" type="button">Скопировать @Activat1on_Wallet</button>
+            <p class="note">Откроется чат @Activat1on_Wallet</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- КАК КУПИТЬ -->
+    <section id="how" class="block">
+      <div class="wrap">
+        <div class="reveal">
+          <h2>Как купить</h2>
+          <p class="sub">Три простых шага</p>
+        </div>
+        <div class="grid g3">
+          <div class="reveal"><div class="card step"><span class="num">01</span><h3>Нажми «Купить»</h3><p>Кнопка откроет чат с продавцом в Telegram.</p></div></div>
+          <div class="reveal" style="transition-delay:120ms"><div class="card step"><span class="num">02</span><h3>Напиши в ТГ</h3><p>Уточни детали и способ оплаты — отвечаю лично.</p></div></div>
+          <div class="reveal" style="transition-delay:240ms"><div class="card step"><span class="num">03</span><h3>Получи доступ</h3><p>Оплачиваешь и сразу получаешь Telegram Wallet (Доступ).</p></div></div>
+        </div>
+      </div>
+    </section>
+    <!-- КАНАЛ -->
+    <section id="channel" class="block">
+      <div class="wrap reveal">
+        <div class="channel">
+          <div>
+            <p class="tag">Telegram-канал</p>
+            <h2>Подписывайся на наш канал</h2>
+            <p>Новости, наличие и ответы на частые вопросы — всё в @Activat1on_Wallet.</p>
+          </div>
+          <a class="btn" href="https://t.me/Activat1on_Wallet" target="_blank" rel="noreferrer">
+            <svg class="i fill"><use href="#tg"/></svg> Перейти в канал
+          </a>
+        </div>
+      </div>
+    </section>
+    <!-- СВЯЗЬ -->
+    <section id="contacts" class="block">
+      <div class="wrap">
+        <div class="reveal">
+          <h2>Связь со мной</h2>
+          <p class="sub">Выбери, как тебе удобнее</p>
+        </div>
+        <div class="grid g3">
+          <div class="reveal"><a class="card contact" href="https://t.me/Activat1on_Wallet" target="_blank" rel="noreferrer"><span class="ico"><svg class="i"><use href="#chat"/></svg></span><h3>Написать продавцу</h3><p>Личный чат — для покупки и вопросов.</p><span class="go">Открыть чат <svg class="i sm"><use href="#arrow"/></svg></span></a></div>
+          <div class="reveal" style="transition-delay:110ms"><a class="card contact" href="https://t.me/Activat1on_Wallet" target="_blank" rel="noreferrer"><span class="ico"><svg class="i"><use href="#news"/></svg></span><h3>Telegram-канал</h3><p>Новости и обновления в одном месте.</p><span class="go">Подписаться <svg class="i sm"><use href="#arrow"/></svg></span></a></div>
+          <div class="reveal" style="transition-delay:220ms"><a class="card contact" href="https://t.me/Activat1on_Wallet" target="_blank" rel="noreferrer"><span class="ico"><svg class="i"><use href="#cart"/></svg></span><h3>Быстрая покупка</h3><p>Сразу к оформлению доступа в ТГ.</p><span class="go">Купить доступ <svg class="i sm"><use href="#arrow"/></svg></span></a></div>
+        </div>
+      </div>
+    </section>
+    <!-- FAQ -->
+    <section id="faq" class="faq">
+      <h2 class="reveal">Частые вопросы</h2>
+      <div class="faq-list">
+        <div class="q open reveal"><button type="button">Где проходит покупка?<span class="plus">+</span></button><div class="a"><p>Только в Telegram — через аккаунт @Activat1on_Wallet. На сайте оплаты нет, это витрина.</p></div></div>
+        <div class="q reveal"><button type="button">Вы правда официальный продавец?<span class="plus">+</span></button><div class="a"><p>Да, я официальный продавец на сайтах. Новости — в нашем Telegram-канале.</p></div></div>
+        <div class="q reveal"><button type="button">Как быстро придёт доступ?<span class="plus">+</span></button><div class="a"><p>Обычно сразу после подтверждения оплаты. Если я не в сети — чуть позже, но в тот же день.</p></div></div>
+        <div class="q reveal"><button type="button">Что делать, если появились вопросы?<span class="plus">+</span></button><div class="a"><p>Просто напиши в Telegram, всё объясню.</p></div></div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap foot">
+      <p>© 2026 Activat1on Wallet · Официальный продавец</p>
+      <a class="btn btn-dark btn-sm" href="https://t.me/Activat1on_Wallet" target="_blank" rel="noreferrer">
+        <svg class="i sm fill"><use href="#tg"/></svg> @Activat1on_Wallet
+      </a>
+    </div>
+  </footer>
+  <!-- плавающие кнопки -->
+  <div class="float">
+    <button class="btn btn-dark" id="toTop" type="button" aria-label="Наверх"><svg class="i"><use href="#up"/></svg></button>
+    <a class="btn btn-lime" href="https://t.me/Activat1on_Wallet" target="_blank" rel="noreferrer">
+      <svg class="i fill"><use href="#tg"/></svg> Купить в ТГ
+    </a>
+  </div>
+  <script>
+    (function () {
+      // бегущая строка
+      var words = ["Telegram Wallet", "Доступ", "Официальный продавец", "Покупка в ТГ", "Быстрая выдача", "Поддержка 24/7"];
+      var track = document.getElementById("track");
+      var html = "";
+      for (var i = 0; i < 4; i++) words.forEach(function (w) { html += "<span>" + w + "</span>"; });
+      track.innerHTML = html;
+      // появление при скролле
+      var items = document.querySelectorAll(".reveal");
+      if ("IntersectionObserver" in window) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+          });
+        }, { threshold: 0.12 });
+        items.forEach(function (el) { io.observe(el); });
+      } else {
+        items.forEach(function (el) { el.classList.add("in"); });
+      }
+      // FAQ
+      function setH(q, open) {
+        var a = q.querySelector(".a");
+        a.style.maxHeight = open ? a.scrollHeight + "px" : "0px";
+      }
+      var qs = document.querySelectorAll(".q");
+      qs.forEach(function (q) {
+        setH(q, q.classList.contains("open"));
+        q.querySelector("button").addEventListener("click", function () {
+          var willOpen = !q.classList.contains("open");
+          qs.forEach(function (o) { o.classList.remove("open"); setH(o, false); });
+          if (willOpen) { q.classList.add("open"); setH(q, true); }
+        });
+      });
+      window.addEventListener("load", function () { qs.forEach(function (q) { setH(q, q.classList.contains("open")); }); });
+      // копирование ника
+      var copyBtn = document.getElementById("copyBtn");
+      copyBtn.addEventListener("click", function () {
+        var nick = "@Activat1on_Wallet";
+        var done = function () {
+          copyBtn.textContent = "Скопировано ✓";
+          setTimeout(function () { copyBtn.textContent = "Скопировать " + nick; }, 1800);
+        };
+        if (navigator.clipboard) navigator.clipboard.writeText(nick).then(done, done); else done();
+      });
+      // кнопка наверх
+      var toTop = document.getElementById("toTop");
+      window.addEventListener("scroll", function () { toTop.classList.toggle("show", window.scrollY > 600); });
+      toTop.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
+      // свечение за курсором и наклон карточки
+      var glow = document.getElementById("glow");
+      var tilt = document.getElementById("tilt");
+      window.addEventListener("mousemove", function (e) {
+        glow.style.left = e.clientX - 210 + "px";
+        glow.style.top = e.clientY - 210 + "px";
+        var x = (e.clientX / window.innerWidth - 0.5) * 14;
+        var y = (e.clientY / window.innerHeight - 0.5) * -14;
+        tilt.style.transform = "rotateY(" + x + "deg) rotateX(" + y + "deg)";
+      });
+    })();
+  </script>
+</body>
+</html>
